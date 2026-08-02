@@ -276,10 +276,19 @@ katmanı olarak düşünülmelidir.
 
 ## AI Kullanımı ve Hesap Verebilirlik
 
-Bu proje Claude Code (Anthropic) kullanılarak, sitenin gerçek davranışı canlı olarak
-tarayıcıda incelenip (locator'lar, hata mesajları, edge-case'ler doğrulanarak) baştan
-üretildi. AI'ın önerdiği ilk yaklaşımlardan **bilinçli olarak sapılan** noktalar (yukarıda
-"Test Tasarım Kararları" ve "Kararsız Durumların Çözümü" bölümlerinde detaylandırıldı):
+> **Bu proje baştan sona Claude Code (Anthropic) ile, yapay zeka destekli olarak
+> üretilmiştir** — feature dosyaları, page object'ler, step definition'lar, hook'lar,
+> config, CI pipeline, Dockerfile ve bu README dahil tüm kod ve dokümantasyon AI
+> tarafından yazılmıştır. Case study'nin izin verdiği ("Kod asistanları serbesttir ve
+> kullanımı teşvik edilmektedir") şekilde kullanılmıştır. Bu şeffaflık amacıyla açıkça
+> belirtilmektedir.
+
+AI, sitenin gerçek davranışını canlı olarak tarayıcıda inceleyerek (locator'lar, hata
+mesajları, edge-case'ler doğrulanarak) projeyi baştan üretti; kod tek seferde yazılıp
+bırakılmadı, gerçek siteye karşı defalarca çalıştırılıp gözlemlenen her başarısızlık
+kök nedenine inilerek düzeltildi (bkz. yukarıdaki "Test Tasarım Kararları" ve "Kararsız
+Durumların Çözümü" bölümleri). AI'ın ilk yaklaşımından **bilinçli olarak sapılan** somut
+noktalar:
 
 - İlk yazımda `# language: tr` (Türkçe Gherkin dili) kullanılmıştı; gerçek bir koşumda
   bunun `@cucumber/cucumber@13.2.0` + `@cucumber/gherkin@41.0.0` kombinasyonunda adımların
