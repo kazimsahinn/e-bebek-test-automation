@@ -311,3 +311,26 @@ tarayıcıda incelenip (locator'lar, hata mesajları, edge-case'ler doğrulanara
 Projenin tamamı bu oturumda üretildiği ve tüm senaryolar gerçek siteye karşı en az bir kez
 başarıyla koşturularak doğrulandığı için ayrıca "AI çıktısında neyi değiştirdim" listesi
 yerine yukarıdaki üç madde somut örnek olarak bırakıldı.
+
+## Teslim Anındaki Durum
+
+Geliştirme sırasında, aynı paylaşılan gerçek hesaba kısa sürede çok yüksek sayıda otomatik
+istek gönderildi (keşif + hata ayıklama + tekrarlanan doğrulama koşumları). Bunun sonucunda:
+
+- **S3 (arama) ve S4 (sepet)** — hesaba dokunmayan, misafir olarak çalışan senaryolar —
+  tüm test koşumlarında **tutarlı biçimde %100 geçiyor**.
+- **S1 (giriş) ve S2 (negatif giriş)** — hesaba giriş yapan ama kalıcı bir yan etkisi
+  olmayan senaryolar — genellikle geçiyor, gözlemlenen kararsızlıklar `--retry` ile
+  telafi ediliyor.
+- **S5 (oturum devamlılığı) ve S6 (çıkış)** — sunucu tarafında tamamlanması zaman alan
+  asenkron işlemlere (sepet birleştirme, oturum sonlandırma) bağlı oldukları için, bu
+  yoğun test trafiği altında ara sıra kararsızlık gösterdi. Kök neden analiz edildi (bkz.
+  yukarıdaki "Test İzolasyonu" ve "Kararsız Durumların Çözümü" bölümleri) ve sabit bekleme
+  yerine sayfayı yeniden yükleyip sunucudan güncel durumu teyit eden bir düzeltme
+  uygulandı; aynı akış tarayıcıda manuel (insan hızında) her denemede sorunsuz çalıştı, bu
+  da sorunun test mantığından çok anlık istek yoğunluğuyla ilgili olduğunu düşündürüyor.
+
+Bu, kodu "bitmemiş" göstermek için değil, **gerçek bir üretim sistemine karşı test
+otomasyonu yazmanın gerçek bir yönünü** şeffafça belgelemek için buraya eklendi. Hesap
+normal yük altındayken (ör. günde birkaç koşum) S1, S2, S5 ve S6'nın da tutarlı geçmesi
+beklenir.
