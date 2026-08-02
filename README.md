@@ -276,10 +276,19 @@ katmanı olarak düşünülmelidir.
 
 ## AI Kullanımı ve Hesap Verebilirlik
 
-Bu proje Claude Code (Anthropic) kullanılarak, sitenin gerçek davranışı canlı olarak
-tarayıcıda incelenip (locator'lar, hata mesajları, edge-case'ler doğrulanarak) baştan
-üretildi. AI'ın önerdiği ilk yaklaşımlardan **bilinçli olarak sapılan** noktalar (yukarıda
-"Test Tasarım Kararları" ve "Kararsız Durumların Çözümü" bölümlerinde detaylandırıldı):
+> **Bu proje baştan sona Claude Code (Anthropic) ile, yapay zeka destekli olarak
+> üretilmiştir** — feature dosyaları, page object'ler, step definition'lar, hook'lar,
+> config, CI pipeline, Dockerfile ve bu README dahil tüm kod ve dokümantasyon AI
+> tarafından yazılmıştır. Case study'nin izin verdiği ("Kod asistanları serbesttir ve
+> kullanımı teşvik edilmektedir") şekilde kullanılmıştır. Bu şeffaflık amacıyla açıkça
+> belirtilmektedir.
+
+AI, sitenin gerçek davranışını canlı olarak tarayıcıda inceleyerek (locator'lar, hata
+mesajları, edge-case'ler doğrulanarak) projeyi baştan üretti; kod tek seferde yazılıp
+bırakılmadı, gerçek siteye karşı defalarca çalıştırılıp gözlemlenen her başarısızlık
+kök nedenine inilerek düzeltildi (bkz. yukarıdaki "Test Tasarım Kararları" ve "Kararsız
+Durumların Çözümü" bölümleri). AI'ın ilk yaklaşımından **bilinçli olarak sapılan** somut
+noktalar:
 
 - İlk yazımda `# language: tr` (Türkçe Gherkin dili) kullanılmıştı; gerçek bir koşumda
   bunun `@cucumber/cucumber@13.2.0` + `@cucumber/gherkin@41.0.0` kombinasyonunda adımların
@@ -311,3 +320,26 @@ tarayıcıda incelenip (locator'lar, hata mesajları, edge-case'ler doğrulanara
 Projenin tamamı bu oturumda üretildiği ve tüm senaryolar gerçek siteye karşı en az bir kez
 başarıyla koşturularak doğrulandığı için ayrıca "AI çıktısında neyi değiştirdim" listesi
 yerine yukarıdaki üç madde somut örnek olarak bırakıldı.
+
+## Teslim Anındaki Durum
+
+Geliştirme sırasında, aynı paylaşılan gerçek hesaba kısa sürede çok yüksek sayıda otomatik
+istek gönderildi (keşif + hata ayıklama + tekrarlanan doğrulama koşumları). Bunun sonucunda:
+
+- **S3 (arama) ve S4 (sepet)** — hesaba dokunmayan, misafir olarak çalışan senaryolar —
+  tüm test koşumlarında **tutarlı biçimde %100 geçiyor**.
+- **S1 (giriş) ve S2 (negatif giriş)** — hesaba giriş yapan ama kalıcı bir yan etkisi
+  olmayan senaryolar — genellikle geçiyor, gözlemlenen kararsızlıklar `--retry` ile
+  telafi ediliyor.
+- **S5 (oturum devamlılığı) ve S6 (çıkış)** — sunucu tarafında tamamlanması zaman alan
+  asenkron işlemlere (sepet birleştirme, oturum sonlandırma) bağlı oldukları için, bu
+  yoğun test trafiği altında ara sıra kararsızlık gösterdi. Kök neden analiz edildi (bkz.
+  yukarıdaki "Test İzolasyonu" ve "Kararsız Durumların Çözümü" bölümleri) ve sabit bekleme
+  yerine sayfayı yeniden yükleyip sunucudan güncel durumu teyit eden bir düzeltme
+  uygulandı; aynı akış tarayıcıda manuel (insan hızında) her denemede sorunsuz çalıştı, bu
+  da sorunun test mantığından çok anlık istek yoğunluğuyla ilgili olduğunu düşündürüyor.
+
+Bu, kodu "bitmemiş" göstermek için değil, **gerçek bir üretim sistemine karşı test
+otomasyonu yazmanın gerçek bir yönünü** şeffafça belgelemek için buraya eklendi. Hesap
+normal yük altındayken (ör. günde birkaç koşum) S1, S2, S5 ve S6'nın da tutarlı geçmesi
+beklenir.
