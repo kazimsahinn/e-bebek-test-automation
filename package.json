@@ -1,0 +1,28 @@
+{
+  "name": "e-bebek-test-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "e-bebek.com icin Playwright + Cucumber + Allure ile uctan uca web test otomasyonu",
+  "main": "index.js",
+  "scripts": {
+    "pretest": "node scripts/write-allure-environment.js",
+    "test": "node scripts/run-tests.js authAll nonAuthAll",
+    "test:smoke": "npm run pretest && node scripts/run-tests.js authSmoke nonAuthSmoke",
+    "test:regression": "npm run pretest && node scripts/run-tests.js authRegression nonAuthRegression",
+    "test:serial": "npm run pretest && cucumber-js --profile serial",
+    "report:generate": "allure generate reports/allure-results --clean -o reports/allure-report",
+    "report:open": "allure open reports/allure-report",
+    "report": "npm run report:generate && npm run report:open"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.2.0",
+    "@playwright/test": "^1.62.1",
+    "allure-commandline": "^2.43.0",
+    "allure-cucumberjs": "^3.10.2",
+    "dotenv": "^17.4.2",
+    "playwright": "^1.62.1"
+  }
+}
